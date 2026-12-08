@@ -1,0 +1,15 @@
+# The main pipeline for my_project
+
+resources:
+  pipelines:
+    my_project_etl:
+      name: my_project_etl
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      root_path: "../src/my_project_etl"
+
+      libraries:
+        - glob:
+            include: ../src/my_project_etl/transformations/**
+
