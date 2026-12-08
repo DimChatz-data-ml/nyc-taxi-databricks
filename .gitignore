@@ -3,5 +3,6 @@
 __pycache__/
 .databricks/
 .pytest_cache/
-.ruff_cache/*.parquet
+.ruff_cache/
+*.parquet
 data/
