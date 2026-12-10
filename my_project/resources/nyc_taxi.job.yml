@@ -1,0 +1,19 @@
+resources:
+  jobs:
+    nyc_taxi_job:
+      name: nyc_taxi_job
+
+      parameters:
+        - name: catalog
+          default: workspace
+        - name: schema
+          default: ny_taxi
+        - name: year
+          default: "2024"
+        - name: month
+          default: "01"
+
+      tasks:
+        - task_key: ingest
+          notebook_task:
+            notebook_path: ../src/ingestion.ipynb
