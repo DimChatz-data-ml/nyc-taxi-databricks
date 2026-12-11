@@ -12,6 +12,8 @@ resources:
           default: "2024"
         - name: month
           default: "01"
+        - name: taxi_type
+          default: yellow  
 
       tasks:
         - task_key: ingest
