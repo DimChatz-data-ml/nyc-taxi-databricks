@@ -19,3 +19,10 @@ resources:
         - task_key: ingest
           notebook_task:
             notebook_path: ../src/ingestion.ipynb
+
+
+        - task_key: pipeline
+          depends_on:
+            - task_key: ingest
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.my_project_etl.id}    
