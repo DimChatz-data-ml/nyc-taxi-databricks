@@ -28,10 +28,14 @@ from pyspark.sql import functions as F
     _source_file STRING
 """
                       )
-@dp.expect_or_drop('fare_amount', 'fare_amount > 0')
+@dp.expect_or_drop('valid_fare_amount', 'fare_amount > 0')
 @dp.expect_or_drop('valid_pickup_before_dropoff', 'pickup_datetime <  dropoff_datetime')
 @dp.expect('vendor_id_not_null','vendor_id is not null')
 @dp.expect('trip_distance_not_negative' ,'trip_distance >= 0')
+@dp.expect_or_drop('trip_distance_normal','trip_distance <= 100')
+@dp.expect_or_drop('pickup_dropoff_difference','unix_timestamp(dropoff_datetime) - unix_timestamp(pickup_datetime) < 10800')
+@dp.expect_or_drop('pickup_in_file_month',
+    r"date_format(pickup_datetime, 'yyyy-MM') = regexp_extract(_source_file, '(\\d{4}-\\d{2})\\.parquet$', 1)")
 def silver_yellow_trips():
     df=spark.read.table('bronze_yellow_trips')
     amounts_cols=['fare_amount','extra','mta_tax','tip_amount','tolls_amount','improvement_surcharge','total_amount','congestion_surcharge',]
@@ -80,10 +84,14 @@ def silver_yellow_trips():
     _source_file STRING
 """
                       )
-@dp.expect_or_drop('fare_amount', 'fare_amount > 0')
+@dp.expect_or_drop('valid_fare_amount', 'fare_amount > 0')
 @dp.expect_or_drop('valid_pickup_before_dropoff', 'pickup_datetime <  dropoff_datetime')
 @dp.expect('vendor_id_not_null','vendor_id is not null')
 @dp.expect('trip_distance_not_negative' ,'trip_distance >= 0')
+@dp.expect_or_drop('trip_distance_normal','trip_distance <= 100')
+@dp.expect_or_drop('pickup_dropoff_difference','unix_timestamp(dropoff_datetime) - unix_timestamp(pickup_datetime) < 10800')
+@dp.expect_or_drop('pickup_in_file_month',
+    r"date_format(pickup_datetime, 'yyyy-MM') = regexp_extract(_source_file, '(\\d{4}-\\d{2})\\.parquet$', 1)")
 def silver_green_trips():
     df=spark.read.table('bronze_green_trips')
     amounts_cols=['fare_amount','extra','mta_tax','tip_amount','tolls_amount','improvement_surcharge','total_amount','congestion_surcharge',]
